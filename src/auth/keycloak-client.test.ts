@@ -15,6 +15,19 @@ test('uses the backend canonical local issuer hostname by default',()=>{
   });
 });
 
+test('honors an explicitly configured Vite Keycloak endpoint',()=>{
+  vi.stubEnv('VITE_KEYCLOAK_URL','http://localhost:18081');
+  try{
+    expect(keycloakConfiguration()).toEqual({
+      url:'http://localhost:18081',
+      realm:'payroll',
+      clientId:'payroll-web'
+    });
+  }finally{
+    vi.unstubAllEnvs();
+  }
+});
+
 test('uses authorization code flow with PKCE before router startup',async()=>{
   const init=vi.fn().mockResolvedValue(false);
   const client={
