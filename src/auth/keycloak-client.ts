@@ -30,19 +30,11 @@ export interface PayrollKeycloakClient {
   onTokenExpired?:()=>void;
 }
 
-type ViteEnvironment=Record<string,string|boolean|undefined>;
-
-function environment():ViteEnvironment{
-  const metadata=import.meta as ImportMeta&{readonly env?:ViteEnvironment};
-  return metadata.env??{};
-}
-
 export function keycloakConfiguration(){
-  const env=environment();
   return {
-    url:String(env.VITE_KEYCLOAK_URL??'http://localhost:8081'),
-    realm:String(env.VITE_KEYCLOAK_REALM??'payroll'),
-    clientId:String(env.VITE_KEYCLOAK_CLIENT_ID??'payroll-web')
+    url:String(import.meta.env.VITE_KEYCLOAK_URL??'http://localhost:8081'),
+    realm:String(import.meta.env.VITE_KEYCLOAK_REALM??'payroll'),
+    clientId:String(import.meta.env.VITE_KEYCLOAK_CLIENT_ID??'payroll-web')
   };
 }
 

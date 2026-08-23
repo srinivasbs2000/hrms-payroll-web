@@ -17,6 +17,7 @@ import {
   SalaryTargetFrequency
 } from './employee-payroll-api';
 import {EmployeePayrollBindingPanel} from './EmployeePayrollBindingPanel';
+import {EmployeeIdentityPaymentPanel} from './EmployeeIdentityPaymentPanel';
 
 type Props={api?:EmployeePayrollApi;permissions?:Set<string>};
 const today=()=>new Date().toISOString().slice(0,10);
@@ -187,6 +188,7 @@ export function EmployeePayrollPage({api=httpEmployeePayrollApi,permissions}:Pro
         {relationship&&<>
           <RelationshipLifecycle selected={relationship} history={relationshipHistory} permissions={effectivePermissions} onApprove={approveRelationship} onAdd={addRelationshipVersion} onCorrect={correctRelationship} onEndDate={endDateRelationship}/>
           <ProfilePanel relationship={relationship} profile={profile} permissions={effectivePermissions} onCreate={createProfile} onStatus={updateProfile}/>
+          <EmployeeIdentityPaymentPanel relationshipId={relationship.identityId} currencyCode={relationship.employerCurrency??'INR'} asOf={asOf} permissions={effectivePermissions}/>
           <AssignmentPanel relationship={relationship} assignments={assignments} selected={assignment} permissions={effectivePermissions} onSelect={selectAssignment} onCreate={createAssignment}/>
           {assignment&&<>
             <AssignmentLifecycle selected={assignment} history={assignmentHistory} permissions={effectivePermissions} onApprove={approveAssignment} onAdd={addAssignmentVersion} onCorrect={correctAssignment} onEndDate={endDateAssignment}/>
